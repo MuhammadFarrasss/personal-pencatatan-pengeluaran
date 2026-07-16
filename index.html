@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catatan Pengeluaran</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+  <main class="mx-auto min-h-screen max-w-md px-4 py-6 pb-10">
+    <header <div>
+    <p class="text-sm font-medium text-emerald-600">
+        Pencatatan Pribadi
+    </p>
+
+    <h1 class="mt-1 text-2xl font-bold">
+        Pengeluaran Mingguan
+    </h1>
+
+    <p id="week-label"
+       class="mt-1 text-sm text-slate-500">
+    </p>
+</div>
+
+<button
+id="theme-toggle"
+class="rounded-xl bg-white p-3 shadow">
+
+🌙
+
+</button>
+    </header>
+
+    <section class="mb-5 rounded-2xl bg-emerald-600 p-5 text-white shadow-sm">
+      <p class="text-sm text-emerald-100">Total pengeluaran minggu ini</p>
+      <h2 id="total-expense" class="mt-1 text-3xl font-bold">Rp0</h2>
+
+      <div class="mt-5 grid grid-cols-2 gap-3 border-t border-emerald-500 pt-4">
+        <div>
+          <p class="text-xs text-emerald-100">Anggaran</p>
+          <p id="budget-display" class="mt-1 font-semibold">Belum diatur</p>
+        </div>
+        <div>
+          <p class="text-xs text-emerald-100">Sisa anggaran</p>
+          <p id="remaining-budget" class="mt-1 font-semibold">-</p>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <div class="mb-2 flex justify-between text-xs text-emerald-100">
+          <span>Pemakaian anggaran</span>
+          <span id="budget-percent">0%</span>
+        </div>
+        <div class="h-2 overflow-hidden rounded-full bg-emerald-800">
+          <div id="budget-progress" class="h-full rounded-full bg-white" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-5 grid grid-cols-3 gap-3">
+  <div class="rounded-2xl bg-white p-4 shadow-sm">
+    <p class="text-xs text-slate-500">Jumlah Transaksi</p>
+    <h3 id="stat-total-transaction" class="mt-2 text-xl font-bold">0</h3>
+  </div>
+
+  <div class="rounded-2xl bg-white p-4 shadow-sm">
+    <p class="text-xs text-slate-500">Rata-rata/Hari</p>
+    <h3 id="stat-average" class="mt-2 text-lg font-bold">Rp0</h3>
+  </div>
+
+  <div class="rounded-2xl bg-white p-4 shadow-sm">
+    <p class="text-xs text-slate-500">Kategori Terbesar</p>
+    <h3 id="stat-category" class="mt-2 text-sm font-bold">-</h3>
+  </div>
+</section>
+
+    <div id="budget-warning" class="mb-5 hidden rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+      Pengeluaran telah melebihi anggaran minggu ini.
+    </div>
+
+    <section class="mb-5 rounded-2xl bg-white p-5 shadow-sm">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="font-bold">Atur Anggaran Mingguan</h2>
+        <button id="edit-budget-button" type="button" class="text-sm font-semibold text-emerald-600">
+          Ubah
+        </button>
+      </div>
+
+      <form id="budget-form" class="flex gap-2">
+        <input
+          id="budget-input"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="Contoh: 1.500.000"
+          class="min-w-0 flex-1 rounded-xl border border-emerald-500 px-4 py-3 text-slate-800 outline-none focus:ring-2 focus:ring-emerald-200"
+        />
+        <button type="submit" class="rounded-xl bg-emerald-600 px-4 py-3 font-semibold text-white">
+          Simpan
+        </button>
+      </form>
+    </section>
+
+    <section class="mb-5 rounded-2xl bg-white p-5 shadow-sm">
+      <h2 class="mb-4 font-bold">Tambah Pengeluaran</h2>
+
+      <form id="transaction-form" class="space-y-3">
+        <input
+          id="amount-input"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="Nominal, contoh: 25.000"
+          required
+          class="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+        />
+
+        <select
+          id="category-input"
+          required
+          class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+        >
+          <option value="">Pilih kategori</option>
+          <option>Makan &amp; Minum</option>
+          <option>Transportasi</option>
+          <option>Belanja Harian</option>
+          <option>Tagihan</option>
+          <option>Kesehatan</option>
+          <option>Pendidikan</option>
+          <option>Hiburan</option>
+          <option>Pulsa &amp; Internet</option>
+          <option>Kebutuhan Rumah</option>
+          <option>Keluarga / Sosial</option>
+          <option>Cicilan / Utang</option>
+          <option>Tabungan / Investasi</option>
+          <option>Lainnya</option>
+        </select>
+
+        <input
+          id="note-input"
+          type="text"
+          placeholder="Catatan (opsional)"
+          class="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+        />
+
+        <input
+          id="date-input"
+          type="date"
+          required
+          class="w-full rounded-xl border border-slate-200 px-4 py-3 text-slate-800 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+        />
+
+        <p id="transaction-error" class="hidden text-sm text-red-600"></p>
+
+        <button type="submit" class="w-full rounded-xl bg-slate-900 px-4 py-3 font-semibold text-white">
+          Tambah Transaksi
+        </button>
+      </form>
+    </section>
+
+    <section class="mb-5 rounded-2xl bg-white p-5 shadow-sm">
+      <h2 class="mb-4 font-bold">Ringkasan Kategori</h2>
+      <div id="category-summary"></div>
+    </section>
+
+    <section class="mb-5 rounded-2xl bg-white p-5 shadow">
+
+        <h2 class="mb-4 font-bold"> Grafik Pengeluaran </h2>
+
+        <canvas id="expenseChart"></canvas>
+    </section>
+
+
+    
+    <!-- Search & Filter -->
+<section class="mb-5 rounded-2xl bg-white p-5 shadow-sm">
+
+<div class="space-y-3">
+
+    <input
+    id="search-input"
+    type="text"
+    placeholder="🔍 Cari transaksi..."
+    class="w-full flex-1 rounded-xl border border-slate-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+    />
+
+    <select
+    id="filter-category"
+    class="w-36 shrink-0 rounded-xl border border-slate-200 px-4 py-3 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
+    >
+
+      <option value="">Semua</option>
+      <option>Makan & Minum</option>
+      <option>Transportasi</option>
+      <option>Belanja Harian</option>
+      <option>Tagihan</option>
+      <option>Kesehatan</option>
+      <option>Pendidikan</option>
+      <option>Hiburan</option>
+      <option>Pulsa & Internet</option>
+      <option>Kebutuhan Rumah</option>
+      <option>Keluarga / Sosial</option>
+      <option>Cicilan / Utang</option>
+      <option>Tabungan / Investasi</option>
+      <option>Lainnya</option>
+
+    </select>
+
+  </div>
+
+</section>
+
+<!-- Transaksi Minggu Ini -->
+<section class="mb-5">
+  <div class="mb-3 flex items-center justify-between">
+    <h2 class="font-bold">Transaksi Minggu Ini</h2>
+    <span id="transaction-count" class="text-sm text-slate-500">
+      0 transaksi
+    </span>
+  </div>
+
+  <div id="transaction-list" class="space-y-3"></div>
+</section>
+
+    <section>
+      <h2 class="mb-3 font-bold">Riwayat Mingguan</h2>
+      <div id="history-list" class="space-y-3"></div>
+    </section>
+
+    <section
+    class="mt-6 rounded-2xl bg-white p-5 shadow">
+
+    <h2 class="font-bold mb-3">
+
+    Insight Minggu Ini
+
+    </h2>
+
+    <div
+
+    id="weekly-insight"
+
+    class="text-sm text-slate-600">
+
+    Belum ada data.
+
+    </div>
+
+    </section>
+  </main>
+
+    <script src="helpers.js"></script>
+    <script src="storage.js"></script>
+    <script src="render.js"></script>
+    <script src="app.js"></script>
+
+    <button
+
+    id="fab"
+    class="fixed bottom-6 right-6 h-16 w-16 rounded-full bg-emerald-600 text-3xl text-white shadow-xl">
+    +
+    </button>
+
+    <div
+  id="toast"
+  class="fixed top-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-xl bg-slate-900 px-5 py-3 text-white shadow-xl transition-all duration-300">
+  Berhasil
+</div>
+
+</body>
+</html>
